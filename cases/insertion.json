@@ -1,0 +1,1 @@
+{"reference_length": 300, "sample_length": 380, "insertion": [100, 180], "reads": [{"sample": [70, 120], "cigar": "30M20S"}, {"sample": [160, 210], "cigar": "20S30M"}, {"sample": [70, 210], "cigar": "30M80I30M"}]}

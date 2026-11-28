@@ -1,0 +1,1 @@
+{"reference_length": 300, "deletion": [100, 180], "sample_length": 220, "pair": {"sample": [[10, 60], [160, 210]], "reference": [[10, 60], [240, 290]], "control_reference": [[10, 60], [160, 210]]}, "read": {"id": "read-01", "sample": [65, 135], "reference_blocks": [[65, 100], [180, 215]], "cigar": "35M80D35M"}}

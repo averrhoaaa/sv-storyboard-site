@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SV Storyboard · Deletion</title>
+<style>
+  :root { font: 16px/1.6 system-ui, sans-serif; color: #eaf1ff; background: #101827; }
+  * { box-sizing: border-box; }
+  main { max-width: 900px; margin: auto; padding: clamp(20px, 5vw, 60px); }
+  header { color: #9cb4d5; letter-spacing: .07em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: .25em 0; line-height: 1.15; }
+  h2 { margin: 0; }
+  p { color: #b9cae2; }
+  article { background: #19253a; border: 1px solid #394c68; border-radius: 16px; padding: clamp(14px, 4vw, 32px); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+  nav a { color: #b9cae2; padding: .25em .6em; border-radius: 6px; }
+  nav a[aria-current="page"] { color: #102b2b; background: #aeeada; }
+  button { font: inherit; color: inherit; background: #23354f; border: 1px solid #536a88; border-radius: 8px; padding: .42em .8em; cursor: pointer; }
+  button[aria-current="step"] { background: #aeeada; color: #102b2b; }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .track { position: relative; height: 30px; margin: 5px 0 14px; border-radius: 4px; background: #101827; }
+  .block { position: absolute; top: 0; height: 100%; display: grid; place-items: center; border-radius: 3px; color: #101827; font-weight: 700; padding: 0; border: 0; }
+  .a { background: #8dbcf5; } .b { background: #ffad9c; } .c { background: #aeeada; }
+  .read { background: #f4d782; } .gap { top: 50%; height: 0; border-top: 2px dashed #f4d782; border-radius: 0; }
+  .pair-link { top: 50%; height: 0; border-top: 2px solid #9cb4d5; border-radius: 0; }
+  .track:has(.depth-bar) { height: 60px; border-bottom: 1px solid #536a88; }
+  .depth-bar { top: auto; bottom: 0; background: #8dbcf5; border: 1px solid #19253a; }
+  .depth-15 { height: 50%; }
+  .depth-half { height: 50%; }
+  .depth-quarter { height: 25%; }
+  .depth-three-quarters { height: 75%; }
+  .duplicated-depth { background: #ffad9c; }
+  .depth-0 { height: 1px; color: #b9cae2; background: #536a88; overflow: visible; align-content: end; }
+  .dna-strand { top: 1px; height: 13px; background: #a7bfdc; font-size: .65rem; white-space: pre; }
+  .dna-strand.reverse { top: 16px; }
+  .dna-strand.selected { background: #aeeada; }
+  .adapter { background: #e4a8ee; }
+  .cluster-copy { top: 4px; height: 4px; background: #aeeada; }
+  .cluster-copy.copy-two { top: 12px; }
+  .cluster-copy.copy-three { top: 20px; }
+  .unread { background: #394c68; color: #eaf1ff; font-size: .75rem; }
+  pre { white-space: pre-wrap; padding: .75rem; background: #101827; border-radius: 4px; }
+  .junction { position: absolute; height: 100%; border-left: 3px solid white; }
+  .soft-clip { color: #fff3ea; border: 2px dashed #ffc596; background: repeating-linear-gradient(135deg, #8d4027 0 5px, #a8542f 5px 10px); }
+  .homology { background: #c7a2ff; }
+  .d { background: #c7a2ff; }
+  .hide-soft-clips .soft-clip:not(.sequence-edge) { display: none; }
+  .clip-control { display: inline-block; padding: .35rem .65rem; margin: .75rem 0; border: 1px solid #536a88; border-radius: 6px; }
+  .lesson-source { display: inline-block; color: #aeeada; margin-bottom: 12px; }
+  .insertion-mark { top: -7px; z-index: 1; height: 44px; overflow: visible; }
+  .insertion-mark::before { content: ''; position: absolute; inset: 0 auto 0 -2px; width: 4px; border-radius: 2px; background: #bd8aff; }
+  .insertion-badge { position: relative; transform: translateX(-50%); white-space: nowrap; padding: .15rem .4rem; border: 1px solid #e1c4ff; border-radius: 4px; background: #6929aa; color: #fff; font: 700 .8rem/1.4 system-ui, sans-serif; }
+  small { color: #b9cae2; font-size: .875rem; }
+  [hidden] { display: none; }
+</style>
+<main>
+  <header>SV STORYBOARD</header>
+  <nav aria-label="SV cases">
+    <a id="deletion-case" href="?case=deletion">Deletion</a>
+    <a id="duplication-case" href="?case=duplication">Tandem duplication</a>
+    <a id="inversion-case" href="?case=inversion">Inversion</a>
+    <a id="insertion-case" href="?case=insertion">Insertion</a>
+    <a id="translocation-case" href="?case=translocation">Translocation</a>
+  </nav>
+  <h1 id="case-title">Deletion</h1>
+  <nav id="translocation-types" aria-label="Translocation type" hidden>
+    <a id="balanced-type" href="?case=translocation">Balanced</a>
+    <a id="unbalanced-type" href="?case=translocation&type=unbalanced">Unbalanced</a>
+  </nav>
+  <nav id="unbalanced-types" aria-label="Unbalanced translocation examples" hidden>
+    <a id="gain-loss-kind" href="?case=translocation&amp;type=unbalanced">Gain and loss</a>
+    <a id="gain-kind" href="?case=translocation&amp;type=unbalanced&amp;pattern=gain">Gain only</a>
+    <a id="loss-kind" href="?case=translocation&amp;type=unbalanced&amp;pattern=loss">Loss only</a>
+  </nav>
+  <p>Follow one read from the sample DNA to its alignment on the reference.</p>
+  <nav id="steps" aria-label="Storyboard steps"></nav>
+  <article>
+    <h2 id="title">Loading example…</h2>
+    <p id="description" aria-live="polite"></p>
+    <div id="tracks"></div>
+    <small>Toy example. Coordinates start at 0 and exclude the end position.</small>
+  </article>
+  <nav id="controls" aria-label="Playback controls" hidden>
+    <button id="previous">Previous</button>
+    <button id="play">Play</button>
+    <button id="next">Next</button>
+  </nav>
+</main>
+<script src="storyboard.js"></script>
+</html>

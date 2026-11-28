@@ -1,0 +1,1 @@
+{"reference_length": 300, "sample_length": 380, "duplication": [100, 180], "read": {"sample": [145, 215], "reference_blocks": [[145, 180], [100, 135]]}, "long_read": {"sample": [125, 235], "reference_blocks": [[125, 180], [100, 155]]}, "pair": {"sample": [[150, 175], [195, 220]], "reference": [[150, 175], [115, 140]]}}
