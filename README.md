@@ -12,4 +12,6 @@ I added more frames as I worked through those questions. I used AI to help draw 
 
 I keep coming back to three questions: **What did the sequencer read? What did alignment tell us? What can we infer only by looking at several reads together?**
 
-The tracks on the site are simplified **toy examples**. The last frame of each case links to examples from IGV or Illumina so I can compare the diagrams with real alignments. I'll keep updating this as I learn.
+The tracks on the site are simplified **toy examples**. The last frame of each case links to examples from IGV or Illumina so I can compare the diagrams with real alignments.
+
+This is a work in progress. If you spot a bug or a mistake in how I explain a concept, feel free to open an issue. I'll keep correcting things as I learn.
