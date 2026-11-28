@@ -14,4 +14,4 @@ I keep coming back to three questions: **What did the sequencer read? What did a
 
 The tracks on the site are simplified **toy examples**. The last frame of each case links to examples from IGV or Illumina so I can compare the diagrams with real alignments.
 
-This is a work in progress. If you spot a bug or a mistake in how I explain a concept, feel free to open an issue. I'll keep correcting things as I learn.
+Still learning, still tweaking the storyboard. If a button acts weird or a diagram makes you go “wait, is that right?”, open an issue and tell me where you got stuck. I’ll take another look and fix what I got wrong.
